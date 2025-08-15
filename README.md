@@ -47,11 +47,11 @@ Let's formalize our requirements for this comparator.
 
 ```
 Comparator<Double> cmp = RadianComparator.get();
-cmp.compare(0, 0);                 //   0
-cmp.compare(0, 0.0005);            //   0
-cmp.compare(0, 2 * Math.PI);       //   0
-cmp.compare(0, Math.PI);           // < 0
-cmp.compare(Math.PI, 0);           // > 0
-cmp.compare(Math.PI, 3 * Math.PI); //   0
-cmp.compare(Math.PI, 4 * Math.PI); // > 0
+cmp.compare(0.0, 0.0);              // the result will be 0
+cmp.compare(0.0, 0.0005);           // the result will be 0
+cmp.compare(0.0, 2 * Math.PI);      // the result will be 0
+cmp.compare(0.0, Math.PI);          // the result will be less than 0
+cmp.compare(Math.PI, 0.0);          // the result will be greater than 0
+cmp.compare(Math.PI, 3 * Math.PI);  // the result will be 0
+cmp.compare(Math.PI, 4 * Math.PI);  // the result will be greater than 0
 ```
